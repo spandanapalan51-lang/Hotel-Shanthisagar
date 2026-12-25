@@ -21,7 +21,7 @@ let selectedUpiApp = "Google Pay";
 // CAFEFLOW BACKEND + LIVE CONNECTION
 // ==========================================
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://hotel-shanthisagar.onrender.com";
 const cafeSocket = io(API_URL);
 
 currentCustomerOrderId =
