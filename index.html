@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaféFlow - Smart Café Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="logo" href="#">☕ Café<span>Flow</span></a>
+    <p class="tagline">ORDER • PREPARE • SERVE • ENJOY</p>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section class="hero">
+
+        <p class="eyebrow">WELCOME TO</p>
+        <h1>Café<span>Flow</span></h1>
+        <h2>Smart Café Management System</h2>
+        <p class="intro">Great Food. Better Experience. Smarter Management.</p>
+
+        <!-- CAFE INFORMATION -->
+        <section class="cafe-details">
+            <div class="section-heading">
+                <h2>☕ Café Information</h2>
+                <p>Explore our café details and today's menu.</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <span>🕒</span>
+                    <h3>Opening Hours</h3>
+                    <p>9:00 AM - 10:00 PM</p>
+                </div>
+
+                <div class="info-card">
+                    <span>📍</span>
+                    <h3>Location</h3>
+                    <p>Hotel Shanthisagar</p>
+                </div>
+
+                <div class="info-card">
+                    <span>🍽️</span>
+                    <h3>Fresh Menu</h3>
+                    <p>Food and drinks at listed prices</p>
+                </div>
+
+                <div class="info-card">
+                    <span>✅</span>
+                    <h3>Availability</h3>
+                    <p>Check today's available items</p>
+                </div>
+            </div>
+
+            <div class="menu-preview">
+                <h3>Popular Menu</h3>
+                <div class="menu-list">
+                    <div class="menu-item">
+                        <span>Masala Dosa</span>
+                        <strong>₹80</strong>
+                        <em>Available</em>
+                    </div>
+                    <div class="menu-item">
+                        <span>Veg Sandwich</span>
+                        <strong>₹100</strong>
+                        <em>Available</em>
+                    </div>
+                    <div class="menu-item">
+                        <span>Veg Burger</span>
+                        <strong>₹120</strong>
+                        <em>Available</em>
+                    </div>
+                    <div class="menu-item">
+                        <span>Filter Coffee</span>
+                        <strong>₹30</strong>
+                        <em>Available</em>
+                    </div>
+                </div>
+                <p class="sample-note">Sample menu and prices. Update with actual café details.</p>
+            </div>
+        </section>
+
+        <!-- ROLE SELECTION -->
+        <section class="role-section">
+            <div class="role-heading">
+                <h2>Please Select Your Role</h2>
+                <p>Choose how you want to access CaféFlow.</p>
+            </div>
+
+            <div class="role-container">
+
+                <button class="role-card customer" id="customerButton" type="button">
+                    <span class="role-icon">🛒</span>
+                    <strong>Customer</strong>
+                    <span>Explore menu and place orders</span>
+                    <b class="arrow">Continue →</b>
+                </button>
+
+                <button class="role-card kitchen" data-role="Kitchen Staff" type="button">
+                    <span class="role-icon">👨‍🍳</span>
+                    <strong>Kitchen Staff</strong>
+                    <span>Receive and prepare orders</span>
+                    <b class="arrow">Continue →</b>
+                </button>
+
+                <button class="role-card waiter" data-role="Waiter" type="button">
+                    <span class="role-icon">🍽️</span>
+                    <strong>Waiter</strong>
+                    <span>View ready orders and serve</span>
+                    <b class="arrow">Continue →</b>
+                </button>
+
+                <button class="role-card manager" data-role="Manager / Staff" type="button">
+                    <span class="role-icon">👨‍💼</span>
+                    <strong>Manager / Staff</strong>
+                    <span>Manage café operations</span>
+                    <b class="arrow">Continue →</b>
+                </button>
+
+            </div>
+        </section>
+    </section>
+
+    <!-- STAFF LOGIN -->
+    <section id="loginSection" class="login-section hidden">
+
+        <button id="backButton" class="back-button" type="button">
+            ← Back to Home
+        </button>
+
+        <div class="login-box">
+            <div class="login-icon">🔐</div>
+            <h2 id="loginTitle">Login</h2>
+            <p>Enter your details to continue.</p>
+
+            <form id="loginForm">
+                <label for="username">Username</label>
+                <input id="username" type="text" placeholder="Enter Username" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="Enter Password" required>
+
+                <button class="login-button" type="submit">Login →</button>
+            </form>
+
+           
+        </div>
+    </section>
+
+    <!-- CUSTOMER SECTION -->
+    <section id="customerMenuSection" class="customer-menu-section hidden">
+
+        <!-- CUSTOMER MENU VIEW -->
+        <div id="customerMenuView">
+
+            <button id="customerBackButton" class="back-button" type="button">
+                ← Back to Home
+            </button>
+
+            <div class="customer-heading">
+                <p class="eyebrow">WELCOME CUSTOMER</p>
+                <h2>Hotel <span>Shanthisagar</span></h2>
+                <p>Choose your favourite food and enjoy!</p>
+            </div>
+
+            <!-- TODAY'S SPECIAL -->
+            <div class="today-special">
+                <h2>⭐ Today's Special ⭐</h2>
+                <h3 id="customerSpecialName">Special Masala Dosa</h3>
+                <p>Freshly prepared for you!</p>
+                <strong id="customerSpecialPrice">₹120</strong>
+                <br>
+                <button
+                    id="customerSpecialOrderButton"
+                    class="order-button"
+                    type="button"
+                    data-food="Special Masala Dosa"
+                    data-price="120">
+                    Add to Cart +
+                </button>
+            </div>
+
+            <!-- FOOD MENU -->
+            <div class="customer-menu-box">
+                <h2>🍽️ Our Food Menu</h2>
+                <p>Explore our delicious food and ingredients.</p>
+
+                <div class="menu-categories">
+                    <a href="#northIndian">North Indian</a>
+                    <a href="#southIndian">South Indian</a>
+                    <a href="#dosa">Dosa Varieties</a>
+                    <a href="#biryani">Biryani Varieties</a>
+                    <a href="#juices">Fresh Juices</a>
+                    <a href="#desserts">Desserts</a>
+                    <a href="#beverages">Hot Beverages</a>
+                </div>
+
+                <!-- JavaScript creates the 140 food cards here -->
+                <div id="generatedFoodMenu"></div>
+                <div id="backendFoodMenu"></div>
+            </div>
+
+            <div class="cart-top">
+                <button id="openCartButton" class="order-button" type="button">
+                    🛒 View Cart (<span id="cartCount">0</span>)
+                </button>
+            </div>
+
+        </div>
+
+        <!-- CART VIEW -->
+        <div id="cartView" class="checkout-page hidden">
+            <h2>🛒 Your Shopping Cart</h2>
+            <div id="cartItems"></div>
+
+            <div class="bill-box">
+                <p>Food Total: <strong id="foodTotal">₹0</strong></p>
+
+                <h3>Choose Your Tip</h3>
+
+                <div class="tip-options">
+                    <button type="button" class="tip-button" data-tip="0">No Tip</button>
+                    <button type="button" class="tip-button" data-tip="10">₹10</button>
+                    <button type="button" class="tip-button" data-tip="20">₹20</button>
+                    <button type="button" class="tip-button" data-tip="30">₹30</button>
+                </div>
+
+                <label for="customTip">Or enter a custom tip (₹):</label>
+                <input id="customTip" type="number" min="0" max="500" value="0">
+
+                <p>Tip: <strong id="tipAmount">₹0</strong></p>
+                <h2>Grand Total: <strong id="grandTotal">₹0</strong></h2>
+            </div>
+
+            <button id="continuePaymentButton" class="order-button" type="button">
+                Proceed to Payment →
+            </button>
+
+            <button id="backToMenuButton" class="back-button" type="button">
+                ← Continue Shopping
+            </button>
+        </div>
+
+        <!-- PAYMENT VIEW -->
+        <div id="paymentView" class="checkout-page hidden">
+            <h2>💳 Payment Page</h2>
+            <p>Review your order amount before payment.</p>
+
+            <div class="bill-box">
+                <p>Food Total: <strong id="paymentFoodTotal">₹0</strong></p>
+                <p>Tip: <strong id="paymentTip">₹0</strong></p>
+                <h2>Amount to Pay: <strong id="paymentGrandTotal">₹0</strong></h2>
+            </div>
+
+          
+
+            <button id="payNowButton" class="order-button" type="button">
+                Pay Now →
+            </button>
+
+            <button id="backToCartButton" class="back-button" type="button">
+                ← Back to Cart
+            </button>
+        </div>
+
+        <!-- ORDER CONFIRMATION VIEW -->
+        <div id="confirmationView" class="checkout-page hidden">
+
+            <div class="success-icon">✓</div>
+            <h2>🎉 Order Confirmed!</h2>
+            <p>Thank you for ordering from Hotel Shanthisagar.</p>
+
+            <div class="bill-box">
+                <h3>Your Order Details</h3>
+                <p>Order Number: <strong id="confirmedOrderNumber"></strong></p>
+                <div id="confirmedItems"></div>
+                <p>Total Paid: <strong id="confirmedTotal"></strong></p>
+            </div>
+
+            <div id="customerOrderNotification" class="order-notification hidden">
+                🔔 Your food is ready! Please collect your order. 🍽️
+            </div>
+
+            <h3>👨‍🍳 Order sent to kitchen!</h3>
+            <p>Your food is being prepared. Please wait for it to be ready.</p>
+
+
+<!-- CUSTOMER FEEDBACK -->
+<div class="feedback-section">
+    <h2>⭐ Share Your Feedback</h2>
+    <p>We value your experience at Hotel Shanthisagar!</p>
+
+    <form id="feedbackForm">
+
+        <h3>🏨 Hotel Feedback</h3>
+
+        <label for="hotelRating">Rate your hotel experience:</label>
+        <select id="hotelRating" required>
+            <option value="">Select rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Fair</option>
+            <option value="1">⭐ Poor</option>
+        </select>
+
+        <textarea id="hotelComment"
+            placeholder="Write your hotel feedback..."
+            rows="3"></textarea>
+
+        <h3>🍽️ Food Feedback</h3>
+
+        <label for="feedbackFood">Select food item:</label>
+        <select id="feedbackFood" required>
+            <option value="">Select food item</option>
+        </select>
+
+        <label for="foodRating">Rate the food:</label>
+        <select id="foodRating" required>
+            <option value="">Select rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Fair</option>
+            <option value="1">⭐ Poor</option>
+        </select>
+
+        <textarea id="foodComment"
+            placeholder="Write your food feedback..."
+            rows="3"></textarea>
+
+        <button type="submit" class="order-button">
+            Submit Feedback
+        </button>
+
+        <p id="feedbackMessage"></p>
+
+    </form>
+</div>
+
+
+            <button id="newOrderButton" class="order-button" type="button">
+                Back to Menu
+            </button>
+
+        </div>
+
+        <div class="customer-note">
+            <p>❤️ Thank you for choosing Hotel Shanthisagar!</p>
+        </div>
+
+    </section>
+
+    <!-- STAFF DASHBOARDS -->
+    <section id="staffDashboardSection" class="staff-dashboard hidden">
+
+        <button id="staffLogoutButton" class="back-button" type="button">
+            ← Back to Home
+        </button>
+
+        <div class="customer-heading">
+            <p class="eyebrow">HOTEL SHANTHISAGAR</p>
+            <h2 id="staffDashboardTitle">Staff Dashboard</h2>
+            <p id="staffDashboardSubtitle">Manage hotel operations</p>
+        </div>
+
+        <!-- KITCHEN DASHBOARD -->
+        <div id="kitchenDashboard" class="staff-panel hidden">
+            <h2>👨‍🍳 Kitchen Dashboard</h2>
+            <p>Manage food availability and prepare customer orders.</p>
+
+            <div id="kitchenFoodManagement"></div>
+
+            <h3>📋 Customer Orders</h3>
+            <div id="kitchenOrders"></div>
+        </div>
+
+        <!-- WAITER DASHBOARD -->
+        <div id="waiterDashboard" class="staff-panel hidden">
+            <div class="waiter-header">
+                <h2>🍽️ Waiter Dashboard</h2>
+                <p>Manage customer orders and serve ready food.</p>
+            </div>
+
+            <div class="waiter-info">
+                <div class="waiter-info-card">
+                    <h3>📋 Ready Orders</h3>
+                    <p>Orders waiting to be served</p>
+                </div>
+
+                <div class="waiter-info-card">
+                    <h3>💰 Customer Tips</h3>
+                    <p>View tips added to each order</p>
+                </div>
+            </div>
+
+            <div class="waiter-orders-section">
+                <h3>🔔 Orders Ready to Serve</h3>
+                <div id="waiterOrders"></div>
+            </div>
+        </div>
+
+        <!-- MANAGER DASHBOARD -->
+        <div id="managerDashboard" class="staff-panel hidden">
+
+            <h2>📊 Manager Dashboard</h2>
+
+            <div class="manager-card">
+                <h3>⭐ Update Today's Special</h3>
+
+                <label for="specialNameInput">Special Food Name</label>
+                <input id="specialNameInput" type="text" value="Special Masala Dosa">
+
+                <label for="specialPriceInput">Special Price (₹)</label>
+                <input id="specialPriceInput" type="number" min="1" value="120">
+
+                <button id="updateSpecialButton" class="order-button" type="button">
+                    Update Special
+                </button>
+
+                <p id="specialUpdateMessage"></p>
+            </div>
+
+            
+<div class="manager-card">
+    <h3>🍽️ Manage Food Menu</h3>
+
+    <div class="add-food-form">
+        <h4>➕ Add New Food</h4>
+
+        <input type="text" id="newFoodName"
+               placeholder="Food Name">
+
+        <input type="text" id="newFoodCategory"
+               placeholder="Category">
+
+        <input type="number" id="newFoodPrice"
+               placeholder="Price (₹)" min="1">
+
+        <input type="text" id="newFoodDescription"
+               placeholder="Food Description">
+
+        <button type="button" class="order-button" id="addFoodButton">
+            Add Food
+        </button>
+    </div>
+
+    <div id="managerFoodList"></div>
+</div>
+
+
+            <div class="manager-card">
+                <h3>📦 Order Summary</h3>
+                <p>Total Orders: <strong id="managerOrderCount">0</strong></p>
+                <p>Orders Waiting: <strong id="managerPendingCount">0</strong></p>
+                <p>Ready Orders: <strong id="managerReadyCount">0</strong></p>
+                <p>Served Orders: <strong id="managerServedCount">0</strong></p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 CaféFlow | Where Great Food Meets Smart Technology
+</footer>
+
+<!-- FOOD MENU DATA AND CARD GENERATION -->
+<script>
+const cafeMenu = [
+    {
+        id: "northIndian",
+        title: "🍛 North Indian Dishes",
+        category: "North Indian",
+        foods: [
+            ["Paneer Butter Masala",160,"🍛"],
+            ["Butter Naan",40,"🫓"],
+            ["Veg Fried Rice",110,"🍚"],
+            ["Palak Paneer",150,"🥬"],
+            ["Dal Makhani",130,"🥣"],
+            ["Chole Bhature",120,"🫓"],
+            ["Aloo Paratha",80,"🫓"],
+            ["Gobi Paratha",85,"🫓"],
+            ["Kadai Paneer",160,"🍲"],
+            ["Shahi Paneer",170,"🍛"],
+            ["Matar Paneer",145,"🍲"],
+            ["Mix Veg Curry",130,"🥘"],
+            ["Veg Kofta",150,"🍲"],
+            ["Malai Kofta",160,"🥘"],
+            ["Jeera Rice",90,"🍚"],
+            ["Peas Pulao",110,"🍚"],
+            ["Tandoori Roti",25,"🫓"],
+            ["Garlic Naan",50,"🫓"],
+            ["Paneer Tikka",180,"🍢"],
+            ["Veg Pulao",120,"🍚"]
+        ]
+    },
+    {
+        id: "southIndian",
+        title: "🥥 South Indian Dishes",
+        category: "South Indian",
+        foods: [
+            ["Idli Sambar",50,"🍚"],
+            ["Medu Vada",45,"🍩"],
+            ["Pongal",70,"🥣"],
+            ["Curd Rice",60,"🍚"],
+            ["Lemon Rice",65,"🍋"],
+            ["Tamarind Rice",65,"🍚"],
+            ["Tomato Rice",70,"🍅"],
+            ["Coconut Rice",70,"🥥"],
+            ["Bisibele Bath",85,"🥘"],
+            ["Rava Idli",60,"🍘"],
+            ["Thatte Idli",65,"🍚"],
+            ["Set Dosa",75,"🥞"],
+            ["Neer Dosa",80,"🥞"],
+            ["Akki Roti",70,"🫓"],
+            ["Ragi Mudde",60,"🍘"],
+            ["Veg Upma",50,"🥣"],
+            ["Kesari Bath",45,"🍮"],
+            ["Poori Saagu",75,"🫓"],
+            ["Appam",70,"🥞"],
+            ["Vegetable Uttapam",85,"🥞"]
+        ]
+    },
+    {
+        id: "dosa",
+        title: "🥞 Dosa Varieties",
+        category: "Dosa Varieties",
+        foods: [
+            ["Masala Dosa",80,"🥞"],
+            ["Plain Dosa",60,"🥞"],
+            ["Onion Dosa",85,"🧅"],
+            ["Ghee Dosa",90,"🧈"],
+            ["Mysore Masala Dosa",100,"🥞"],
+            ["Rava Dosa",90,"🥞"],
+            ["Onion Rava Dosa",100,"🧅"],
+            ["Paper Dosa",85,"🥞"],
+            ["Set Dosa",75,"🥞"],
+            ["Cheese Dosa",120,"🧀"],
+            ["Paneer Dosa",130,"🥞"],
+            ["Mushroom Dosa",125,"🍄"],
+            ["Tomato Dosa",85,"🍅"],
+            ["Podi Dosa",95,"🌶️"],
+            ["Butter Masala Dosa",110,"🧈"],
+            ["Spring Dosa",120,"🥬"],
+            ["Chocolate Dosa",110,"🍫"],
+            ["Spinach Dosa",100,"🥬"],
+            ["Corn Cheese Dosa",130,"🌽"],
+            ["Mini Dosa",70,"🥞"]
+        ]
+    },
+    {
+        id: "biryani",
+        title: "🍚 Biryani Varieties",
+        category: "Biryani Varieties",
+        foods: [
+            ["Veg Biryani",130,"🍛"],
+            ["Paneer Biryani",160,"🍚"],
+            ["Mushroom Biryani",150,"🍄"],
+            ["Hyderabadi Veg Biryani",160,"🍛"],
+            ["Kashmiri Pulao",140,"🍚"],
+            ["Dum Veg Biryani",150,"🥘"],
+            ["Jeera Pulao",100,"🍚"],
+            ["Peas Pulao",110,"🍚"],
+            ["Corn Biryani",140,"🌽"],
+            ["Soya Biryani",145,"🍛"],
+            ["Baby Corn Biryani",150,"🌽"],
+            ["Cashew Pulao",150,"🍚"],
+            ["Kaju Biryani",160,"🥘"],
+            ["Vegetable Handi Biryani",170,"🍲"],
+            ["Tawa Pulao",120,"🍚"],
+            ["Palak Pulao",120,"🥬"],
+            ["Tomato Pulao",110,"🍅"],
+            ["Coconut Milk Pulao",130,"🥥"],
+            ["Schezwan Veg Biryani",150,"🌶️"],
+            ["Paneer Tikka Biryani",180,"🍛"]
+        ]
+    },
+    {
+        id: "juices",
+        title: "🍹 Fresh Juices",
+        category: "Fresh Juices",
+        foods: [
+            ["Fresh Lime Juice",40,"🍋"],
+            ["Watermelon Juice",60,"🍉"],
+            ["Orange Juice",70,"🍊"],
+            ["Apple Juice",80,"🍎"],
+            ["Pineapple Juice",70,"🍍"],
+            ["Mango Juice",80,"🥭"],
+            ["Mosambi Juice",70,"🍊"],
+            ["Grape Juice",75,"🍇"],
+            ["Pomegranate Juice",90,"🍷"],
+            ["Carrot Juice",60,"🥕"],
+            ["Beetroot Juice",65,"🥤"],
+            ["Muskmelon Juice",70,"🍈"],
+            ["Papaya Juice",65,"🍹"],
+            ["Guava Juice",70,"🍐"],
+            ["Mixed Fruit Juice",90,"🍹"],
+            ["Lemon Mint Juice",50,"🌿"],
+            ["Sweet Lime Juice",70,"🍋"],
+            ["Cucumber Juice",55,"🥒"],
+            ["Tender Coconut Water",50,"🥥"],
+            ["Amla Juice",60,"🥤"]
+        ]
+    },
+    {
+        id: "desserts",
+        title: "🍨 Desserts",
+        category: "Desserts",
+        foods: [
+            ["Vanilla Ice Cream",70,"🍨"],
+            ["Gulab Jamun",50,"🍮"],
+            ["Chocolate Ice Cream",80,"🍫"],
+            ["Strawberry Ice Cream",80,"🍓"],
+            ["Butterscotch Ice Cream",85,"🍨"],
+            ["Mango Ice Cream",85,"🥭"],
+            ["Chocolate Brownie",100,"🍫"],
+            ["Brownie with Ice Cream",130,"🍨"],
+            ["Fruit Salad",80,"🍇"],
+            ["Fruit Custard",75,"🍮"],
+            ["Caramel Pudding",70,"🍮"],
+            ["Rasmalai",80,"🥛"],
+            ["Kaju Katli",90,"🍬"],
+            ["Jalebi",50,"🍯"],
+            ["Rasgulla",60,"🍡"],
+            ["Payasam",60,"🥣"],
+            ["Kulfi",70,"🍦"],
+            ["Falooda",110,"🍧"],
+            ["Gajar Halwa",80,"🥕"],
+            ["Shahi Tukda",100,"🍞"]
+        ]
+    },
+    {
+        id: "beverages",
+        title: "☕ Hot Beverages",
+        category: "Hot Beverages",
+        foods: [
+            ["Filter Coffee",30,"☕"],
+            ["Masala Tea",25,"🍵"],
+            ["Badam Milk",60,"🥛"],
+            ["Ginger Tea",25,"🍵"],
+            ["Cardamom Tea",25,"🍵"],
+            ["Black Coffee",30,"☕"],
+            ["Milk Coffee",35,"☕"],
+            ["Hot Chocolate",70,"🍫"],
+            ["Green Tea",35,"🍵"],
+            ["Lemon Tea",30,"🍋"],
+            ["Herbal Tea",40,"🌿"],
+            ["Pepper Milk",45,"🥛"],
+            ["Saffron Milk",70,"🥛"],
+            ["Rose Milk",60,"🌹"],
+            ["Turmeric Milk",50,"🥛"],
+            ["Cappuccino",90,"☕"],
+            ["Cafe Latte",100,"☕"],
+            ["Espresso",70,"☕"],
+            ["Mocha Coffee",110,"☕"],
+            ["Hot Vanilla Milk",60,"🥛"]
+        ]
+    }
+];
+
+const menuContainer = document.getElementById("generatedFoodMenu");
+
+cafeMenu.forEach(category => {
+    const section = document.createElement("section");
+    section.id = category.id;
+    section.className = "menu-category";
+
+    const heading = document.createElement("h2");
+    heading.textContent = category.title;
+    section.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "customer-food-grid";
+
+    category.foods.forEach(food => {
+        const [name, price, emoji] = food;
+
+        const card = document.createElement("div");
+        card.className = "food-card";
+
+        const icon = document.createElement("div");
+        icon.className = "food-emoji";
+        icon.textContent = emoji;
+
+        const foodName = document.createElement("h3");
+        foodName.textContent = name;
+
+        const ingredients = document.createElement("p");
+        ingredients.className = "ingredients";
+        ingredients.textContent = "Freshly prepared with quality ingredients.";
+
+        const foodPrice = document.createElement("strong");
+        foodPrice.className = "food-price";
+        foodPrice.textContent = "₹" + price;
+
+        const addButton = document.createElement("button");
+        addButton.className = "order-button";
+        addButton.type = "button";
+        addButton.dataset.food = name;
+        addButton.dataset.price = price;
+        addButton.textContent = "Add to Cart +";
+
+        card.append(icon, foodName, ingredients, foodPrice, addButton);
+        grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    menuContainer.appendChild(section);
+});
+</script>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
