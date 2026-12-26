@@ -40,6 +40,7 @@ function convertBackendOrder(order) {
 
     return {
         id: order._id,
+        tableNumber: order.tableNumber || "",
         items: itemObject,
         total: order.total,
         tip: order.tip || 0,
@@ -841,6 +842,26 @@ document.getElementById("payNowButton").addEventListener(
             return;
         }
 
+        // TABLE NUMBER VALIDATION
+        const tableNumberInput = document.getElementById("tableNumber");
+
+        if (!tableNumberInput) {
+            alert("Table number input was not found.");
+            return;
+        }
+
+        const tableNumber = Number(tableNumberInput.value);
+
+        if (
+            !tableNumberInput.value.trim() ||
+            !Number.isInteger(tableNumber) ||
+            tableNumber < 1
+        ) {
+            alert("Please enter a valid table number.");
+            tableNumberInput.focus();
+            return;
+        }
+
         if (!validateDemoPayment()) {
             return;
         }
@@ -869,6 +890,7 @@ document.getElementById("payNowButton").addEventListener(
                 },
                 body: JSON.stringify({
                     customerName: "Guest",
+                    tableNumber: tableNumber,
                     items: items,
                     total: grandTotal,
                     tip: selectedTip,
@@ -938,6 +960,7 @@ document.getElementById("payNowButton").addEventListener(
 
             orderHTML += `
                 <hr>
+                <p><strong>Table Number:</strong> ${tableNumber}</p>
                 <p><strong>Payment Method:</strong> ${selectedPaymentMethod}</p>
                 <p><strong>Payment Status:</strong> ${paymentStatus}</p>
                 <p><strong>Payment Reference:</strong> ${paymentReference}</p>
@@ -1296,6 +1319,7 @@ function renderKitchenOrders() {
         return `
             <div class="staff-order-card">
                 <h3>Order #${order.id}</h3>
+                <p><strong>🪑 Table Number:</strong> ${order.tableNumber || "Not provided"}</p>
                 ${items}
                 <p><strong>Total: ₹${order.total}</strong></p>
                 <span class="status-label">Preparing</span>
@@ -1375,6 +1399,8 @@ function renderWaiterOrders() {
         return `
             <div class="staff-order-card">
                 <h3>Order #${order.id}</h3>
+
+                <p><strong>🪑 Table Number:</strong> ${order.tableNumber || "Not provided"}</p>
 
                 <p><strong>Food Items:</strong></p>
                 ${items}

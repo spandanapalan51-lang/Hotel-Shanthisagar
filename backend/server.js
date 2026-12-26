@@ -169,7 +169,23 @@ const io = new Server(server, {
 
 app.post("/api/orders", async (req, res) => {
     try {
-        const { customerName, items, total, tip } = req.body;
+        const {
+            customerName,
+            tableNumber,
+            items,
+            total,
+            tip
+        } = req.body;
+
+        // Validate table number
+        if (
+            !Number.isInteger(tableNumber) ||
+            tableNumber < 1
+        ) {
+            return res.status(400).json({
+                message: "Please provide a valid table number."
+            });
+        }
 
         if (!Array.isArray(items) || items.length === 0) {
             return res.status(400).json({
@@ -216,6 +232,7 @@ app.post("/api/orders", async (req, res) => {
 
         const newOrder = await Order.create({
             customerName: customerName || "Guest",
+            tableNumber: tableNumber,
             items,
             total,
             tip: tip ?? 0,

@@ -9,6 +9,13 @@ const orderSchema = new mongoose.Schema(
             trim: true
         },
 
+        // ADDED: TABLE NUMBER
+        tableNumber: {
+            type: Number,
+            required: true,
+            min: 1
+        },
+
         items: [
             {
                 name: {
